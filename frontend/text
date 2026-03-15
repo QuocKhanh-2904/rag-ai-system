@@ -1,0 +1,35 @@
+Hệ thống AI tự động thu thập, chuẩn hóa và truy vấn tri thức
+            đa nguồn từ Web, PDF và Video theo mô hình RAG.
+
+
+            ruler
+            rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Rule cho profile user (nếu có)
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Rule riêng cho subcollection chat_history (quan trọng nhất!)
+      match /chat_history/{messageId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+        
+        // Optional: Thêm validation để data sạch (khuyến khích)
+        allow create: if request.auth != null 
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasAll(['message', 'role', 'created_at'])
+          && request.resource.data.message is string
+          && request.resource.data.role in ['user', 'assistant']
+          && request.resource.data.created_at is timestamp;  // hoặc is string nếu dùng ISO
+        
+        allow update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // Deny tất cả các path khác (default deny, tốt cho security)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot</title>
+
+    <!-- HEADER STYLE -->
+    <link rel="stylesheet" href="../components/header/header.css">
+
+    <!-- CHATBOT STYLE -->
+    <link rel="stylesheet" href="chatbot.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <div id="header"></div>
+
+
+    <!-- ================= APP ================= -->
+    <div class="app">
+
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="sidebar">
+
+            <div class="sidebar-search">
+                <input type="text" placeholder="🔍 Tìm cuộc hội thoại...">
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                ➕ Cuộc hội thoại mới
+            </button>
+
+            <div class="sidebar-section">
+                <h4>📁 Chủ đề</h4>
+
+                <ul class="folder-list" id="workspaceList">
+                    <li>AI & Machine Learning</li>
+                    <li>Đồ án tốt nghiệp</li>
+                </ul>
+
+                <button class="add-folder" id="addWorkspaceBtn">
+                    + Thêm chủ đề
+                </button>
+            </div>
+
+
+            <div class="sidebar-section bottom">
+
+                <h4>📚 Dữ liệu đã học</h4>
+
+                <ul class="knowledge-list">
+                    <li>🌐 openai.com</li>
+                    <li>📄 AI.pdf</li>
+                    <li>🎥 machine_learning.mp4</li>
+                </ul>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ============ CHAT AREA ============ -->
+        <main class="chat">
+
+            <!-- CHAT HEADER -->
+            <div class="chat-header">
+                <h3>🤖 AI Chatbot</h3>
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="message bot">
+                    Xin chào 👋 Tôi có thể giúp gì cho bạn?
+                </div>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <div class="chat-input">
+
+                <button class="attach-btn" id="attachBtn">
+                    📎
+                </button>
+
+                <input type="file" id="mediaInput" accept="image/*,video/*,.pdf,.doc,.docx" hidden>
+
+                <input type="text" id="messageInput" placeholder="Nhập câu hỏi..." autocomplete="off">
+
+                <button id="sendBtn">
+                    Gửi
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= JS ================= -->
+
+    <script src="../components/header/header.js"></script>
+
+    <!-- chatbot script -->
+    <script type="module" src="chatbot.js"></script>
+
+</body>
+
+</html>
